@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindikala - Conectando Talentos a Oportunidades</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Cor de fundo para o tema */
+        :root {
+            --theme-green: #22543d; /* Verde escuro ético */
+            --theme-light-brown: #f5f1e9; /* Marrom claro/bege */
+            --theme-accent: #38a169; /* Verde mais vibrante para botões */
+        }
+        .bg-theme-green { background-color: var(--theme-green); }
+        .text-theme-green { color: var(--theme-green); }
+        .bg-theme-light-brown { background-color: var(--theme-light-brown); }
+        .bg-theme-accent { background-color: var(--theme-accent); }
+        .hover\:bg-theme-accent-dark:hover { background-color: #2f855a; }
+        .border-theme-accent { border-color: var(--theme-accent); }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--theme-accent);
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        /* Animação de fade-in */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        .category-button.active {
+            background-color: var(--theme-green);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- Cabeçalho e Navegação -->
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center gap-x-6">
+            <!-- Left Side -->
+            <div class="flex items-center">
+                <a href="#" class="text-2xl font-bold text-theme-green flex-shrink-0" onclick="showPage('home')">Mindikala</a>
+                <div class="hidden md:flex items-center space-x-6 ml-10">
+                    <a href="#" class="nav-link text-gray-600" onclick="showPage('home')">Home</a>
+                    <a href="#" class="nav-link text-gray-600" onclick="showPage('mentoria')">Mentoria</a>
+                    <a href="#" class="nav-link text-gray-600" onclick="showPage('cursos')">Cursos</a>
+                    <a href="#" class="nav-link text-gray-600" onclick="showPage('plano-carreira')">Carreira</a>
+                    <a href="#" class="nav-link text-gray-600" onclick="showPage('conteudos')">Conteúdos</a>
+                    <a href="#" class="nav-link text-gray-600" onclick="showPage('contato')">Contato</a>
+                </div>
+            </div>
+            
+            <!-- Right Side -->
+            <div class="flex items-center flex-shrink-0">
+                <div id="auth-container" class="flex items-center space-x-2">
+                    <button onclick="toggleModal('authModal')" class="bg-theme-accent text-white font-medium py-2 px-4 rounded-lg shadow-md hover:bg-theme-accent-dark transition duration-300">
+                        Login
+                    </button>
+                </div>
+                 <button id="mobile-menu-button" class="md-hidden p-2 rounded-md text-gray-600 hover:bg-gray-100 ml-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2">
+            <a href="#" class="block nav-link text-gray-600" onclick="showPage('home')">Home</a>
+            <a href="#" class="block nav-link text-gray-600" onclick="showPage('mentoria')">Mentoria</a>
+            <a href="#" class="block nav-link text-gray-600" onclick="showPage('cursos')">Cursos</a>
+            <a href="#" class="block nav-link text-gray-600" onclick="showPage('plano-carreira')">Carreira</a>
+            <a href="#" class="block nav-link text-gray-600" onclick="showPage('conteudos')">Conteúdos</a>
+            <a href="#" class="block nav-link text-gray-600" onclick="showPage('contato')">Contato</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6">
+
+        <!-- Página Inicial (Home) -->
+        <section id="home" class="section active fade-in space-y-16 md:space-y-24 py-8 md:py-12">
+            <!-- Hero Section -->
+            <div class="relative text-center bg-theme-light-brown rounded-2xl py-20 px-6 overflow-hidden">
+                <div class="absolute inset-0">
+                     <img src="https://placehold.co/1200x600/f5f1e9/22543d?text=Jovens+Conectados" alt="[Imagem de jovens profissionais conectados digitalmente]" class="w-full h-full object-cover opacity-10">
+                </div>
+                <div class="relative">
+                    <h1 class="text-4xl md:text-6xl font-bold text-theme-green leading-tight mb-4">Conectando jovens profissionais a mentores e oportunidades.</h1>
+                    <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8">Planeje sua carreira, desenvolva suas competências e encontre apoio de mentores experientes.</p>
+                    <button onclick="toggleModal('authModal')" class="bg-theme-accent text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-theme-accent-dark transition-transform transform hover:scale-105 duration-300">
+                        Comece agora
+                    </button>
+                </div>
+            </div>
+
+            <!-- Seção de Benefícios -->
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <div class="flex flex-col items-center">
+                    <div class="text-5xl text-theme-accent mb-4">🚀</div>
+                    <h3 class="text-xl font-bold text-theme-green mb-2">Cresça na sua carreira</h3>
+                    <p class="text-gray-600">Dicas práticas, suporte contínuo e ferramentas para você alcançar seus objetivos.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="text-5xl text-theme-accent mb-4">🤝</div>
+                    <h3 class="text-xl font-bold text-theme-green mb-2">Encontre mentores</h3>
+                    <p class="text-gray-600">Especialistas de diversas áreas prontos para te orientar e compartilhar conhecimento.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="text-5xl text-theme-accent mb-4">🎓</div>
+                    <h3 class="text-xl font-bold text-theme-green mb-2">Aprenda novas habilidades</h3>
+                    <p class="text-gray-600">Cursos e conteúdos sob medida para desenvolver as competências que o mercado procura.</p>
+                </div>
+            </div>
+
+            <!-- Seção Destaque de Funcionalidades -->
+            <div class="py-16 md:py-20 bg-theme-light-brown rounded-2xl px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-theme-green">Explore a Plataforma</h2>
+                    <p class="text-md text-gray-600 mt-2">Tudo o que você precisa para dar o próximo passo na sua carreira.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <div onclick="showPage('conteudos')" class="bg-white rounded-lg shadow-md p-8 text-center hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                        <i class="fas fa-book-open text-4xl text-theme-accent mb-4"></i>
+                        <h3 class="text-xl font-semibold text-theme-green">Conteúdos</h3>
+                        <p class="text-gray-600 mt-2">Artigos, vídeos e materiais para se atualizar constantemente.</p>
+                    </div>
+                    <div onclick="showPage('cursos')" class="bg-white rounded-lg shadow-md p-8 text-center hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                        <i class="fas fa-laptop-code text-4xl text-theme-accent mb-4"></i>
+                        <h3 class="text-xl font-semibold text-theme-green">Cursos</h3>
+                        <p class="text-gray-600 mt-2">Mini cursos práticos com inscrição simples e acesso imediato.</p>
+                    </div>
+                    <div onclick="showPage('mentoria')" class="bg-white rounded-lg shadow-md p-8 text-center hover:shadow-xl hover:-translate-y-2 transition-all duration-300 cursor-pointer">
+                        <i class="fas fa-users text-4xl text-theme-accent mb-4"></i>
+                        <h3 class="text-xl font-semibold text-theme-green">Mentoria</h3>
+                        <p class="text-gray-600 mt-2">Agendamento rápido e descomplicado com mentores qualificados.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Depoimentos -->
+            <div>
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-theme-green">O que nossos usuários dizem</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-white border border-gray-200 rounded-lg p-6">
+                        <p class="text-gray-700 italic">“O Mindikala me ajudou a encontrar minha primeira oportunidade de estágio. A plataforma é intuitiva e os conteúdos são muito relevantes!”</p>
+                        <p class="text-right font-semibold text-theme-green mt-4">– Maria S., 22 anos</p>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg p-6">
+                        <p class="text-gray-700 italic">“A mentoria fez toda a diferença para definir meu plano de carreira. Ter o apoio de um profissional experiente foi fundamental.”</p>
+                        <p class="text-right font-semibold text-theme-green mt-4">– Lucas P., 25 anos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de CTA -->
+            <div class="bg-theme-green rounded-2xl text-center text-white p-12 md:p-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Pronto para acelerar sua carreira?</h2>
+                <p class="text-lg mb-8">Junte-se ao Mindikala hoje mesmo e conecte-se a um mundo de oportunidades.</p>
+                <button onclick="openRegisterModal()" class="bg-white text-theme-green font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-200 transition-transform transform hover:scale-105 duration-300">
+                    Cadastre-se grátis
+                </button>
+            </div>
+        </section>
+
+        <!-- Página de Mentoria -->
+        <section id="mentoria" class="section fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-theme-green">Nossos Mentores</h2>
+                <p class="text-md text-gray-600 mt-2">Profissionais experientes prontos para te guiar.</p>
+            </div>
+            <div id="mentors-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Mentor Cards serão inseridos aqui -->
+            </div>
+        </section>
+
+        <!-- Página de Cursos -->
+        <section id="cursos" class="section fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-theme-green">Cursos Disponíveis</h2>
+                <p class="text-md text-gray-600 mt-2">Capacite-se com nossos cursos focados no mercado de trabalho.</p>
+            </div>
+            <div id="course-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Os cards dos cursos serão inseridos aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Página de Plano de Carreira -->
+        <section id="plano-carreira" class="section fade-in">
+             <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-theme-green">Crie seu Plano de Carreira Inicial</h2>
+                    <p class="text-md text-gray-600 mt-2">Responda algumas perguntas para traçar seus primeiros passos.</p>
+                </div>
+                <div id="plano-form-container" class="bg-theme-light-brown rounded-lg p-8 shadow-md">
+                    <form id="planoCarreiraForm" class="space-y-6">
+                        <div>
+                            <label for="area-interesse" class="block text-sm font-medium text-gray-700">Qual sua principal área de interesse?</label>
+                            <select id="area-interesse" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-theme-accent focus:border-theme-accent" required>
+                                <option value="" disabled selected>Selecione uma área</option>
+                                <option value="Tecnologia">Tecnologia</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Recursos Humanos">Recursos Humanos</option>
+                                <option value="Finanças">Finanças</option>
+                                <option value="Saúde">Saúde</option>
+                                <option value="Educação">Educação</option>
+                                <option value="Outra">Outra</option>
+                            </select>
+                        </div>
+                         <div>
+                            <label for="objetivo-profissional" class="block text-sm font-medium text-gray-700">Qual seu maior objetivo profissional no momento?</label>
+                            <select id="objetivo-profissional" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-theme-accent focus:border-theme-accent" required>
+                                <option value="" disabled selected>Selecione um objetivo</option>
+                                <option value="Conseguir o primeiro emprego">Conseguir o primeiro emprego</option>
+                                <option value="Mudar de área/carreira">Mudar de área/carreira</option>
+                                <option value="Receber uma promoção">Receber uma promoção</option>
+                                <option value="Desenvolver novas habilidades">Desenvolver novas habilidades</option>
+                                <option value="Empreender">Empreender</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+                         <div>
+                            <label for="tempo-estimado" class="block text-sm font-medium text-gray-700">Em quanto tempo você espera alcançar esse objetivo?</label>
+                            <select id="tempo-estimado" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-theme-accent focus:border-theme-accent" required>
+                                <option>3-6 meses</option>
+                                <option>6-12 meses</option>
+                                <option>1-2 anos</option>
+                            </select>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full bg-theme-accent text-white font-bold py-3 px-4 rounded-lg hover:bg-theme-accent-dark transition duration-300">Gerar Plano Inicial</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="plano-resultado" class="hidden mt-8 bg-green-50 border-l-4 border-green-400 text-green-800 p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-lg mb-2">Seu plano de carreira inicial foi criado!</h3>
+                    <p id="plano-resultado-texto"></p>
+                    <div class="mt-4 space-x-4">
+                        <button onclick="showPage('mentoria')" class="bg-theme-accent text-white font-semibold py-2 px-6 rounded-lg shadow-md hover:bg-theme-accent-dark transition duration-300">
+                            Encontrar Mentor
+                        </button>
+                         <button onclick="showPage('cursos')" class="bg-white text-theme-accent border border-theme-accent font-semibold py-2 px-6 rounded-lg shadow-md hover:bg-gray-50 transition duration-300">
+                            Ver Cursos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Conteúdos -->
+        <section id="conteudos" class="section fade-in">
+             <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-theme-green">Biblioteca de Conteúdos</h2>
+                <p class="text-md text-gray-600 mt-2">Artigos, vídeos e guias para seu desenvolvimento.</p>
+            </div>
+            <div id="contents-filter" class="flex flex-wrap justify-center gap-2 mb-8">
+                <button onclick="renderContents('todos')" class="category-button active px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-full hover:bg-gray-200 transition">Todos</button>
+                <button onclick="renderContents('Carreira')" class="category-button px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-full hover:bg-gray-200 transition">Carreira</button>
+                <button onclick="renderContents('Soft Skills')" class="category-button px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-full hover:bg-gray-200 transition">Soft Skills</button>
+                <button onclick="renderContents('Networking')" class="category-button px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-full hover:bg-gray-200 transition">Networking</button>
+                <button onclick="renderContents('Entrevistas')" class="category-button px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-full hover:bg-gray-200 transition">Entrevistas</button>
+            </div>
+             <div id="contents-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Conteúdo será inserido aqui -->
+            </div>
+        </section>
+        
+        <!-- Página de Perfil do Usuário -->
+        <section id="perfil" class="section fade-in">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-theme-green">Meu Perfil</h2>
+                    <p id="perfil-saudacao" class="text-md text-gray-600 mt-2"></p>
+                </div>
+                <div class="bg-white shadow-md rounded-lg p-8">
+                    <h3 class="text-xl font-bold text-theme-green border-b pb-2 mb-4">Minhas Inscrições em Cursos</h3>
+                    <div id="perfil-cursos-list" class="space-y-3">
+                        <p class="text-gray-500">Você ainda não se inscreveu em nenhum curso.</p>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-theme-green border-b pb-2 mb-4 mt-8">Minhas Mentorias Agendadas</h3>
+                    <div id="perfil-mentorias-list" class="space-y-3">
+                         <p class="text-gray-500">Você ainda não agendou nenhuma mentoria.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Contato -->
+        <section id="contato" class="section fade-in">
+            <div class="max-w-xl mx-auto bg-theme-light-brown rounded-lg p-8 shadow-md">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl md:text-4xl font-bold text-theme-green">Entre em Contato</h2>
+                    <p class="text-md text-gray-600 mt-2">Tem alguma dúvida ou sugestão? Fale conosco.</p>
+                </div>
+                <form id="contactForm" class="space-y-6">
+                    <div>
+                        <label for="contact-name" class="block text-sm font-medium text-gray-700">Nome</label>
+                        <input type="text" id="contact-name" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-theme-accent focus:border-theme-accent" required>
+                    </div>
+                    <div>
+                        <label for="contact-email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="contact-email" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-theme-accent focus:border-theme-accent" required>
+                    </div>
+                    <div>
+                        <label for="contact-message" class="block text-sm font-medium text-gray-700">Mensagem</label>
+                        <textarea id="contact-message" rows="4" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-theme-accent focus:border-theme-accent" required></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full bg-theme-accent text-white font-bold py-3 px-4 rounded-lg hover:bg-theme-accent-dark transition duration-300">Enviar Mensagem</button>
+                    </div>
+                </form>
+                <div class="text-center mt-8">
+                     <p class="text-gray-700">Ou fale conosco diretamente pelo WhatsApp!</p>
+                     <a href="https://wa.me/5511999999999" target="_blank" class="mt-2 inline-flex items-center justify-center bg-green-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-green-600 transition duration-300">
+                        <i class="fab fa-whatsapp mr-2"></i> Iniciar Conversa
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-theme-green text-white">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-2xl font-bold">Mindikala</h3>
+                    <p class="text-sm text-gray-300">Conectando talentos, construindo futuros.</p>
+                </div>
+                <div class="flex space-x-6 mb-4 md:mb-0">
+                    <a href="#" onclick="showPage('home')" class="hover:text-gray-300">Home</a>
+                    <a href="#" onclick="showPage('conteudos')" class="hover:text-gray-300">Conteúdos</a>
+                    <a href="#" onclick="showPage('cursos')" class="hover:text-gray-300">Cursos</a>
+                    <a href="#" onclick="showPage('mentoria')" class="hover:text-gray-300">Mentoria</a>
+                    <a href="#" onclick="showPage('contato')" class="hover:text-gray-300">Contato</a>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn" class="text-2xl hover:text-gray-300"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram" class="text-2xl hover:text-gray-300"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/" target="_blank" aria-label="YouTube" class="text-2xl hover:text-gray-300"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="text-center text-gray-400 text-sm mt-8 border-t border-gray-700 pt-4">
+                <p>&copy; 2025 Mindikala – Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Modais -->
+    <div id="authModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-md p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="toggleModal('authModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            <div id="loginView">
+                <h2 class="text-2xl font-bold text-center text-theme-green mb-6">Acesse sua Conta</h2>
+                <form id="loginForm" class="space-y-4">
+                     <div>
+                        <label for="login-email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="login-email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-theme-accent focus:border-theme-accent" required>
+                    </div>
+                    <div>
+                        <label for="login-password" class="block text-sm font-medium text-gray-700">Senha</label>
+                        <input type="password" id="login-password" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-theme-accent focus:border-theme-accent" required>
+                    </div>
+                    <p id="login-error" class="text-sm text-red-600 hidden">Email ou senha inválidos.</p>
+                    <button type="submit" class="w-full bg-theme-accent text-white font-bold py-2 px-4 rounded-lg hover:bg-theme-accent-dark transition duration-300">Entrar</button>
+                    <p class="text-sm text-center text-gray-500">Não tem uma conta? <a href="#" onclick="toggleAuthView(event)" class="font-medium text-theme-accent hover:underline">Cadastre-se</a></p>
+                </form>
+            </div>
+            <div id="registerView" class="hidden">
+                 <h2 class="text-2xl font-bold text-center text-theme-green mb-6">Crie sua Conta</h2>
+                <form id="registerForm" class="space-y-4">
+                    <div>
+                        <label for="register-name" class="block text-sm font-medium text-gray-700">Nome Completo</label>
+                        <input type="text" id="register-name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" required>
+                    </div>
+                     <div>
+                        <label for="register-email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="register-email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" required>
+                    </div>
+                     <div>
+                        <label for="register-phone" class="block text-sm font-medium text-gray-700">Telefone</label>
+                        <input type="tel" id="register-phone" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" placeholder="(XX) XXXXX-XXXX">
+                    </div>
+                    <div>
+                        <label for="register-address" class="block text-sm font-medium text-gray-700">Endereço</label>
+                        <input type="text" id="register-address" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" placeholder="Rua, Número, Cidade">
+                    </div>
+                    <div>
+                        <label for="register-password" class="block text-sm font-medium text-gray-700">Senha</label>
+                        <input type="password" id="register-password" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" required>
+                    </div>
+                    <div>
+                        <label for="register-password-confirm" class="block text-sm font-medium text-gray-700">Confirmar Senha</label>
+                        <input type="password" id="register-password-confirm" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" required>
+                    </div>
+                     <p id="register-error" class="text-sm text-red-600 hidden"></p>
+                    <button type="submit" class="w-full bg-theme-accent text-white font-bold py-2 px-4 rounded-lg hover:bg-theme-accent-dark">Criar Conta</button>
+                    <p class="text-sm text-center text-gray-500">Já tem uma conta? <a href="#" onclick="toggleAuthView(event)" class="font-medium text-theme-accent hover:underline">Faça login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div id="mentorProfileModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div id="mentorProfileModalContent" class="bg-white rounded-lg shadow-2xl w-full max-w-3xl p-8 relative max-h-[90vh] overflow-y-auto">
+            <!-- Conteúdo do perfil do mentor será inserido aqui -->
+        </div>
+    </div>
+    
+    <div id="chatModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-lg">
+            <div id="chatModalHeader" class="flex justify-between items-center p-4 bg-theme-green text-white rounded-t-lg">
+                <h3 class="font-bold">Mensagem para o Mentor</h3>
+                <button onclick="toggleModal('chatModal')" class="text-white">&times;</button>
+            </div>
+            <div class="p-4 space-y-4">
+                <p>Envie uma mensagem rápida para <strong id="chatMentorName"></strong>.</p>
+                <textarea id="chatMessage" class="w-full p-2 border rounded-md" rows="4" placeholder="Digite sua mensagem..."></textarea>
+                <button onclick="sendChatMessage()" class="w-full bg-theme-accent text-white py-2 rounded-lg hover:bg-theme-accent-dark">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="courseModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-2xl p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="toggleModal('courseModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            <div id="courseModalContent">
+                <!-- Conteúdo do curso será inserido aqui -->
+            </div>
+        </div>
+    </div>
+    
+    <div id="contentModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-3xl p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="toggleModal('contentModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            <div id="contentModalContent">
+                <!-- Conteúdo (artigo/video) será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me/5511999999999" target="_blank" class="fixed bottom-5 right-5 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-transform transform hover:scale-110 z-40">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Toast/Alerta de Sucesso -->
+    <div id="toast" class="fixed bottom-20 right-5 bg-green-500 text-white py-3 px-6 rounded-lg shadow-lg opacity-0 transform translate-y-2 transition-all duration-300 z-50">
+        Mensagem enviada com sucesso!
+    </div>
+
+    <script>
+        // --- CONSTANTES GLOBAIS ---
+        const sections = document.querySelectorAll('.section');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // --- BANCO DE DADOS (SIMULADO com localStorage) ---
+        let users = [];
+        let loggedInUser = null;
+        
+        const mentorsData = [
+            {
+                id: 'cs',
+                name: 'Carla Souza',
+                specialty: 'Especialista em RH e Carreira',
+                experience: '10 anos de experiência em recrutamento e desenvolvimento de talentos em multinacionais. Ajuda jovens a construir currículos de impacto e a se prepararem para entrevistas.',
+                image: 'https://placehold.co/120x120/E2E8F0/4A5568?text=CS'
+            },
+            {
+                id: 'jm',
+                name: 'João Mendes',
+                specialty: 'Consultor de Marketing Digital',
+                experience: 'Fundador de uma agência de marketing digital, com foco em SEO e mídias sociais para jovens empreendedores. Mentor em programas de aceleração de startups.',
+                image: 'https://placehold.co/120x120/E2E8F0/4A5568?text=JM'
+            },
+            {
+                id: 'ar',
+                name: 'Ana Ribeiro',
+                specialty: 'Gestora de Projetos (PMP)',
+                experience: 'Especialista em metodologia ágil, com 8 anos de experiência liderando projetos de tecnologia em fintechs. Ideal para quem quer migrar para a área de gestão.',
+                image: 'https://placehold.co/120x120/E2E8F0/4A5568?text=AR'
+            }
+        ];
+
+        const coursesData = [
+            {
+                id: 'com-01',
+                title: 'Comunicação Eficaz no Ambiente Corporativo',
+                instructor: 'Carla Souza',
+                duration: '2 horas',
+                image: 'https://placehold.co/600x400/77bfa3/FFFFFF?text=Comunica%C3%A7%C3%A3o',
+                short_desc: 'Aprenda a se expressar de forma clara e profissional, melhorando suas apresentações e reuniões.',
+                long_desc: 'Este mini-curso foca em técnicas de oratória, escuta ativa e comunicação não-violenta para o dia a dia profissional. Acesso a 1 vídeo completo e uma apostila em PDF.',
+                modules: ['Oratória para Reuniões', 'Técnicas de Apresentação', 'Comunicação Não-Violenta', 'Apostila Completa em PDF']
+            },
+            {
+                id: 'prod-01',
+                title: 'Gestão de Tempo e Produtividade',
+                instructor: 'Ana Ribeiro',
+                duration: '3 horas',
+                image: 'https://placehold.co/600x400/9e2a2b/FFFFFF?text=Produtividade',
+                short_desc: 'Organize suas tarefas, defina prioridades e pare de procrastinar com métodos comprovados.',
+                long_desc: 'Aprenda a usar ferramentas como Trello e a aplicar métodos como Pomodoro e Matriz de Eisenhower. O curso é composto por vídeos curtos e um checklist de atividades práticas.',
+                modules: ['Método Pomodoro na Prática', 'Matriz de Eisenhower', 'Ferramentas de Organização', 'Checklist de Atividades']
+            },
+             {
+                id: 'net-01',
+                title: 'Networking Inteligente: Crie Conexões de Valor',
+                instructor: 'João Mendes',
+                duration: '1 hora',
+                image: 'https://placehold.co/600x400/540d6e/FFFFFF?text=Networking',
+                short_desc: 'Descubra como abordar profissionais, criar e manter uma rede de contatos sólida para sua carreira.',
+                long_desc: 'Um curso rápido e direto ao ponto, focado em estratégias para LinkedIn e eventos. Inclui um e-book completo e um exercício prático para você começar hoje mesmo.',
+                modules: ['Abordagem Estratégica no LinkedIn', 'Como se Portar em Eventos', 'Mantendo sua Rede Ativa', 'E-book e Exercício Prático']
+            }
+        ];
+        
+        const contentsData = [
+            {
+                id: 'art-01', type: 'artigo', category: 'Carreira', title: '5 Passos para Planejar sua Carreira Profissional',
+                image: 'https://placehold.co/600x400/a7d7c5/333333?text=Artigo',
+                summary: 'Um guia prático para definir metas, identificar habilidades e criar um plano de ação para o seu futuro.',
+                full_content: 'Planejar a carreira é um passo fundamental para o sucesso. O primeiro passo é o autoconhecimento: entenda suas paixões, valores e o que você busca em um trabalho. O segundo é a pesquisa: explore diferentes áreas e profissões que se alinham com seu perfil. Terceiro, defina metas claras (curto, médio e longo prazo). Quarto, identifique as habilidades que precisa desenvolver e crie um plano de estudos. Por fim, o quinto passo é agir e revisar seu plano periodicamente. Lembre-se, a carreira é uma jornada, não um destino fixo.'
+            },
+            {
+                id: 'pdf-01', type: 'pdf', category: 'Networking', title: 'Guia Rápido de Networking para Jovens',
+                image: 'https://placehold.co/600x400/e99497/333333?text=Guia%20PDF',
+                summary: 'Um guia em PDF com dicas práticas para você começar a construir sua rede de contatos hoje mesmo.',
+                link: '#'
+            },
+            {
+                id: 'vid-01', type: 'video', category: 'Entrevistas', title: 'Como se Destacar em Entrevistas de Emprego',
+                image: 'https://placehold.co/600x400/f4b860/333333?text=V%C3%ADdeo',
+                summary: 'Assista a este vídeo com dicas essenciais de uma especialista em RH para se preparar e ter sucesso.',
+                videoId: 's_w-z3u9d_w' // Exemplo de ID de vídeo do YouTube
+            },
+            {
+                id: 'art-02', type: 'artigo', category: 'Soft Skills', title: 'A Importância da Inteligência Emocional',
+                image: 'https://placehold.co/600x400/8d99ae/FFFFFF?text=Soft%20Skills',
+                summary: 'Entenda como o autoconhecimento e a empatia podem impulsionar sua carreira e seus relacionamentos.',
+                full_content: 'Inteligência emocional é a capacidade de entender e gerenciar suas próprias emoções, e as das pessoas ao seu redor. Profissionais com alta inteligência emocional se comunicam melhor, resolvem conflitos com mais eficácia e são mais resilientes diante de desafios. Para desenvolvê-la, pratique a auto-observação, peça feedbacks e treine a escuta ativa. É uma das soft skills mais valorizadas no mercado atual.'
+            }
+        ];
+        
+        // --- FUNÇÕES DE PERSISTÊNCIA ---
+        function saveUsersToStorage() {
+            localStorage.setItem('mindikala_users', JSON.stringify(users));
+        }
+
+        function loadUsersFromStorage() {
+            const usersFromStorage = localStorage.getItem('mindikala_users');
+            if (usersFromStorage) {
+                users = JSON.parse(usersFromStorage);
+            }
+        }
+        
+        // --- FUNÇÕES GERAIS ---
+        function showToast(message, duration = 3000) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, duration);
+        }
+
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.toggle('hidden');
+        }
+        
+        function openRegisterModal() {
+            const loginView = document.getElementById('loginView');
+            const registerView = document.getElementById('registerView');
+            if (registerView.classList.contains('hidden')) {
+                loginView.classList.add('hidden');
+                registerView.classList.remove('hidden');
+            }
+            toggleModal('authModal');
+        }
+
+        // --- LÓGICA DE NAVEGAÇÃO ---
+        function showPage(pageId) {
+            sections.forEach(section => {
+                if (section.id === pageId) {
+                    section.classList.add('active');
+                    section.classList.remove('fade-in');
+                    void section.offsetWidth;
+                    section.classList.add('fade-in');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+            window.scrollTo(0, 0);
+
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+
+            if(pageId === 'perfil' && loggedInUser) {
+                renderProfilePage();
+            } else if (pageId === 'perfil' && !loggedInUser) {
+                showPage('home');
+                requireLogin(()=>{});
+            }
+        }
+
+        // --- LÓGICA DE AUTENTICAÇÃO ---
+        function toggleAuthView(event) {
+            event.preventDefault();
+            document.getElementById('loginView').classList.toggle('hidden');
+            document.getElementById('registerView').classList.toggle('hidden');
+        }
+
+        function updateAuthUI() {
+            const authContainer = document.getElementById('auth-container');
+            if (loggedInUser) {
+                authContainer.innerHTML = `
+                    <a href="#" onclick="showPage('perfil')" class="hidden md:inline nav-link text-gray-700 font-medium">Meu Perfil</a>
+                    <button onclick="logout()" class="bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg hover:bg-gray-300 transition duration-300">
+                        Sair
+                    </button>
+                `;
+            } else {
+                 authContainer.innerHTML = `
+                    <button onclick="toggleModal('authModal')" class="bg-theme-accent text-white font-medium py-2 px-4 rounded-lg shadow-md hover:bg-theme-accent-dark transition duration-300">
+                        Login
+                    </button>
+                 `;
+            }
+        }
+        
+        function logout() {
+            showToast(`Até logo, ${loggedInUser.name.split(' ')[0]}!`);
+            loggedInUser = null;
+            updateAuthUI();
+            showPage('home');
+        }
+
+        function requireLogin(callback, ...args) {
+            if (loggedInUser) {
+                callback(...args);
+            } else {
+                showToast('Você precisa estar logado para realizar esta ação.', 3000);
+                toggleModal('authModal');
+            }
+        }
+
+        // --- LÓGICA DAS PÁGINAS ---
+        function renderMentors() {
+            const mentorsListContainer = document.getElementById('mentors-list');
+            mentorsListContainer.innerHTML = '';
+            mentorsData.forEach(mentor => {
+                mentorsListContainer.innerHTML += `
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6 text-center hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between">
+                        <div>
+                            <img src="${mentor.image}" alt="Foto de ${mentor.name}" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-white shadow-lg">
+                            <h3 class="text-xl font-semibold text-theme-green">${mentor.name}</h3>
+                            <p class="text-gray-500 mb-4">${mentor.specialty}</p>
+                        </div>
+                        <button onclick="openMentorModal('${mentor.id}')" class="w-full mt-2 bg-theme-accent text-white font-medium py-2 px-4 rounded-lg hover:bg-theme-accent-dark transition duration-300">Ver Perfil</button>
+                    </div>
+                `;
+            });
+        }
+        
+        function openMentorModal(mentorId) {
+            const mentor = mentorsData.find(m => m.id === mentorId);
+            const content = document.getElementById('mentorProfileModalContent');
+            content.innerHTML = `
+                <button onclick="toggleModal('mentorProfileModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="flex-shrink-0 text-center">
+                        <img src="${mentor.image}" alt="${mentor.name}" class="w-32 h-32 rounded-full mx-auto border-4 border-theme-accent shadow-lg">
+                        <h2 class="text-2xl font-bold text-theme-green mt-4">${mentor.name}</h2>
+                        <p class="text-gray-600">${mentor.specialty}</p>
+                        <button onclick="openChatModal('${mentor.name}')" class="mt-4 w-full bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg hover:bg-gray-300 transition">Enviar Mensagem</button>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-theme-green border-b pb-2 mb-4">Experiência</h3>
+                        <p class="text-gray-700 mb-6">${mentor.experience}</p>
+                        <h3 class="text-xl font-bold text-theme-green border-b pb-2 mb-4">Agendar Mentoria</h3>
+                        <form id="mentoriaForm" class="space-y-4" data-mentor-name="${mentor.name}" data-mentor-id="${mentor.id}">
+                             <div>
+                                <label for="mentoria-horario" class="block text-sm font-medium text-gray-700">Escolha uma data e hora</label>
+                                <input type="datetime-local" id="mentoria-horario" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                            </div>
+                            <div>
+                                <label for="mentoria-topic" class="block text-sm font-medium text-gray-700">Tema da conversa</label>
+                                <textarea id="mentoria-topic" rows="3" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" placeholder="Ex: Revisão de currículo, mudança de carreira..." required></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-theme-accent text-white font-bold py-2 px-4 rounded-lg hover:bg-theme-accent-dark">Solicitar Agendamento</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            // Add event listener to the new form
+            document.getElementById('mentoriaForm').addEventListener('submit', handleMentoriaSubmit);
+            toggleModal('mentorProfileModal');
+        }
+        
+        function handleMentoriaSubmit(e) {
+            e.preventDefault();
+            requireLogin(() => {
+                const mentorName = e.target.dataset.mentorName;
+                const mentorId = e.target.dataset.mentorId;
+                const horario = document.getElementById('mentoria-horario').value;
+                const topic = document.getElementById('mentoria-topic').value;
+
+                if (!loggedInUser.mentorships) { loggedInUser.mentorships = []; }
+                loggedInUser.mentorships.push({ mentor: mentorName, horario: horario, topic: topic, mentorId: mentorId });
+                saveUsersToStorage();
+                
+                showToast(`Mentoria com ${mentorName} agendada com sucesso!`, 4000);
+                toggleModal('mentorProfileModal');
+                if (document.getElementById('perfil').classList.contains('active')) {
+                    renderProfilePage();
+                }
+            });
+        }
+        
+        function openChatModal(mentorName) {
+            document.getElementById('chatMentorName').innerText = mentorName;
+            toggleModal('chatModal');
+        }
+        
+        function sendChatMessage() {
+            const message = document.getElementById('chatMessage').value;
+            if (message.trim() === '') {
+                showToast('Por favor, escreva uma mensagem.', 'red');
+                return;
+            }
+            showToast('Sua mensagem foi enviada! (Simulação)');
+            document.getElementById('chatMessage').value = '';
+            toggleModal('chatModal');
+        }
+
+        function renderCourses() {
+            const courseListContainer = document.getElementById('course-list');
+            courseListContainer.innerHTML = '';
+            coursesData.forEach(course => {
+                courseListContainer.innerHTML += `
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 cursor-pointer flex flex-col" onclick="openCourseModal('${course.id}')">
+                        <img src="${course.image}" alt="Imagem do curso ${course.title}" class="w-full h-48 object-cover">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <h3 class="text-xl font-semibold text-theme-green mb-2">${course.title}</h3>
+                            <p class="text-gray-600 mb-4 flex-grow">${course.short_desc}</p>
+                            <span class="font-medium text-theme-accent mt-auto">Ver detalhes &rarr;</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+        
+        function openCourseModal(courseId) {
+            const course = coursesData.find(c => c.id === courseId);
+            if (!course) return;
+
+            const modalContent = document.getElementById('courseModalContent');
+            const isEnrolled = loggedInUser?.courses.some(c => c.id === courseId);
+            
+            let actionAreaHTML = '';
+            if (isEnrolled) {
+                actionAreaHTML = `
+                    <div class="mt-6 p-4 bg-green-50 rounded-lg">
+                        <h3 class="text-lg font-bold text-theme-green mb-3">Área do Aluno</h3>
+                        <p class="text-gray-700 mb-2">Seu progresso:</p>
+                        <div class="w-full bg-gray-200 rounded-full h-4 mb-4">
+                            <div class="bg-theme-accent h-4 rounded-full" style="width: 40%"></div>
+                        </div>
+                        <p class="text-center text-sm font-medium text-gray-600 mb-4">40% concluído</p>
+                        <h4 class="font-semibold text-gray-800 mb-2">Materiais do curso:</h4>
+                        <div class="space-y-2">
+                           ${course.modules.map(mod => `<a href="#" class="flex items-center gap-2 p-2 bg-white rounded-md border hover:bg-gray-50"><i class="fas fa-file-alt text-theme-green"></i> ${mod}</a>`).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                 actionAreaHTML = `<button id="enrollBtn" onclick="requireLogin(enrollCourse, '${course.id}')" class="w-full mt-6 bg-theme-accent text-white font-bold py-3 px-4 rounded-lg hover:bg-theme-accent-dark transition duration-300">Inscrever-se no Curso</button>`;
+            }
+
+            modalContent.innerHTML = `
+                <img src="${course.image}" alt="${course.title}" class="w-full h-64 object-cover rounded-lg mb-4">
+                <h2 class="text-3xl font-bold text-theme-green mb-2">${course.title}</h2>
+                <div class="flex items-center text-gray-600 mb-4 space-x-4">
+                    <span><i class="fas fa-user-tie mr-1"></i> Instrutor: ${course.instructor}</span>
+                    <span><i class="fas fa-clock mr-1"></i> Duração: ${course.duration}</span>
+                </div>
+                <p class="text-gray-700 mb-6">${course.long_desc}</p>
+                ${actionAreaHTML}
+            `;
+            toggleModal('courseModal');
+        }
+
+        function enrollCourse(courseId) {
+            if (loggedInUser.courses.some(c => c.id === courseId)) {
+                 showToast('Você já está inscrito neste curso.');
+                 return;
+            }
+            const course = coursesData.find(c => c.id === courseId);
+            loggedInUser.courses.push(course);
+            saveUsersToStorage(); 
+            showToast(`Inscrição em "${course.title}" realizada com sucesso!`);
+            openCourseModal(courseId); // Reabre o modal para mostrar a área do aluno
+        }
+        
+        function renderContents(category = 'todos') {
+            const contentsListContainer = document.getElementById('contents-list');
+            contentsListContainer.innerHTML = '';
+            
+            document.querySelectorAll('#contents-filter .category-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`#contents-filter button[onclick="renderContents('${category}')"]`).classList.add('active');
+
+            const filteredContents = category === 'todos' ? contentsData : contentsData.filter(c => c.category === category);
+            
+            filteredContents.forEach(content => {
+                let icon = '';
+                let actionText = '';
+                let actionFunction = `openContentModal('${content.id}')`;
+                
+                if (content.type === 'artigo') {
+                    icon = '📘'; actionText = 'Ler mais';
+                } else if (content.type === 'pdf') {
+                    icon = '📂'; actionText = 'Baixar PDF';
+                    actionFunction = `window.open('${content.link}', '_blank')`;
+                } else if (content.type === 'video') {
+                    icon = '🎥'; actionText = 'Assistir';
+                }
+
+                contentsListContainer.innerHTML += `
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+                        <img src="${content.image}" alt="${content.title}" class="w-full h-48 object-cover">
+                        <div class="p-6 flex flex-col flex-grow">
+                            <p class="text-sm font-semibold text-theme-accent mb-1">${icon} ${content.category}</p>
+                            <h3 class="text-xl font-semibold text-theme-green mb-2">${content.title}</h3>
+                            <p class="text-gray-600 mb-4 flex-grow">${content.summary}</p>
+                            <div class="mt-auto pt-4 border-t flex justify-between items-center">
+                                <a href="#" onclick="${actionFunction}" class="font-medium text-theme-accent">${actionText} &rarr;</a>
+                                <div class="flex items-center gap-2 text-gray-500">
+                                    <i class="far fa-heart cursor-pointer hover:text-red-500" onclick="this.classList.toggle('fas'); this.classList.toggle('far');"></i>
+                                    <span>${Math.floor(Math.random() * 100)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+        
+        function openContentModal(contentId) {
+            const content = contentsData.find(c => c.id === contentId);
+            const modalContent = document.getElementById('contentModalContent');
+            
+            if (content.type === 'artigo') {
+                modalContent.innerHTML = `
+                    <h2 class="text-3xl font-bold text-theme-green mb-4">${content.title}</h2>
+                    <p class="text-gray-700">${content.full_content}</p>
+                `;
+            } else if (content.type === 'video') {
+                modalContent.innerHTML = `
+                     <h2 class="text-3xl font-bold text-theme-green mb-4">${content.title}</h2>
+                     <div class="aspect-w-16 aspect-h-9">
+                        <iframe src="https://www.youtube.com/embed/${content.videoId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full" style="min-height: 400px;"></iframe>
+                     </div>
+                `;
+            }
+            toggleModal('contentModal');
+        }
+
+        function renderProfilePage() {
+            if (!loggedInUser) return;
+            document.getElementById('perfil-saudacao').innerText = `Bem-vindo(a) de volta, ${loggedInUser.name}!`;
+            
+            const coursesList = document.getElementById('perfil-cursos-list');
+            const mentorshipsList = document.getElementById('perfil-mentorias-list');
+            
+            if (loggedInUser.courses && loggedInUser.courses.length > 0) {
+                coursesList.innerHTML = loggedInUser.courses.map(course => `
+                    <a href="#" onclick="event.preventDefault(); openCourseModal('${course.id}')" class="block p-3 bg-gray-50 rounded-md border hover:bg-gray-100 hover:shadow-sm transition-all duration-200">
+                        ${course.title} - por ${course.instructor}
+                    </a>
+                `).join('');
+            } else {
+                 coursesList.innerHTML = '<p class="text-gray-500">Você ainda não se inscreveu em nenhum curso.</p>';
+            }
+
+             if (loggedInUser.mentorships && loggedInUser.mentorships.length > 0) {
+                mentorshipsList.innerHTML = loggedInUser.mentorships.map(mentoria => `
+                     <a href="#" onclick="event.preventDefault(); openMentorModal('${mentoria.mentorId}')" class="block p-3 bg-gray-50 rounded-md border hover:bg-gray-100 hover:shadow-sm transition-all duration-200">
+                        Mentoria com <strong>${mentoria.mentor}</strong> em ${new Date(mentoria.horario).toLocaleString('pt-BR')}
+                    </a>
+                `).join('');
+            } else {
+                 mentorshipsList.innerHTML = '<p class="text-gray-500">Você ainda não agendou nenhuma mentoria.</p>';
+            }
+        }
+
+        // --- INICIALIZAÇÃO E EVENT LISTENERS ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUsersFromStorage();
+
+            document.addEventListener('click', function(e) {
+                const mobileButton = e.target.closest('#mobile-menu-button');
+                if (mobileButton) {
+                    mobileMenu.classList.toggle('hidden');
+                }
+            });
+
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const phone = document.getElementById('register-phone').value;
+                const address = document.getElementById('register-address').value;
+                const password = document.getElementById('register-password').value;
+                const passwordConfirm = document.getElementById('register-password-confirm').value;
+                const errorEl = document.getElementById('register-error');
+
+                if (password !== passwordConfirm) {
+                    errorEl.innerText = 'As senhas não coincidem.';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                if (users.find(user => user.email === email)) {
+                    errorEl.innerText = 'Este email já está em uso.';
+                    errorEl.classList.remove('hidden');
+                    return;
+                }
+                
+                errorEl.classList.add('hidden');
+                users.push({ name, email, phone, address, password, courses: [], mentorships: [] });
+                saveUsersToStorage();
+                showToast('Cadastro realizado com sucesso!');
+                this.reset();
+                toggleAuthView(e);
+            });
+
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const submitButton = this.querySelector('button[type="submit"]');
+                submitButton.disabled = true;
+                
+                setTimeout(() => {
+                    const email = document.getElementById('login-email').value;
+                    const password = document.getElementById('login-password').value;
+                    const errorEl = document.getElementById('login-error');
+                    const user = users.find(u => u.email === email && u.password === password);
+
+                    if (user) {
+                        loggedInUser = user;
+                        errorEl.classList.add('hidden');
+                        updateAuthUI();
+                        toggleModal('authModal');
+                        showToast(`Bem-vindo(a) de volta, ${user.name.split(' ')[0]}!`);
+                        this.reset();
+                    } else {
+                        errorEl.classList.remove('hidden');
+                    }
+                    submitButton.disabled = false;
+                }, 500);
+            });
+            
+            const loginEmailInput = document.getElementById('login-email');
+            const loginPasswordInput = document.getElementById('login-password');
+            const loginErrorEl = document.getElementById('login-error');
+
+            function hideLoginError() {
+                if (!loginErrorEl.classList.contains('hidden')) {
+                    loginErrorEl.classList.add('hidden');
+                }
+            }
+            loginEmailInput.addEventListener('input', hideLoginError);
+            loginPasswordInput.addEventListener('input', hideLoginError);
+
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const userEmail = document.getElementById('contact-email').value;
+                showToast(`Mensagem enviada! Uma confirmação será enviada para ${userEmail}.`, 5000);
+                this.reset();
+            });
+
+            document.getElementById('planoCarreiraForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const area = document.getElementById('area-interesse').value;
+                const objetivo = document.getElementById('objetivo-profissional').value;
+                const tempo = document.getElementById('tempo-estimado').value;
+                document.getElementById('plano-resultado-texto').innerHTML = `Com base no seu interesse em <strong>${area}</strong> e seu objetivo de <strong>${objetivo}</strong>, um ótimo próximo passo é buscar um mentor e se capacitar com cursos na área. Foque em desenvolver as habilidades necessárias nos próximos <strong>${tempo}</strong>.`;
+                document.getElementById('plano-form-container').classList.add('hidden');
+                document.getElementById('plano-resultado').classList.remove('hidden');
+            });
+            
+            // Setup inicial da página
+            showPage('home');
+            updateAuthUI();
+            renderMentors();
+            renderCourses();
+            renderContents();
+        });
+    </script>
+</body>
+</html>
